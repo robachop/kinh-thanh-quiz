@@ -3,33 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Đố Kinh Thánh — Tạm đóng để nâng cấp</title>
+<title>Đố Kinh Thánh — đã chuyển sang Sân chơi mới</title>
+<meta http-equiv="refresh" content="1;url=https://robachop.github.io/san-choi/">
 <style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: #0d1117;
-    color: #e6edf3;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    padding: 24px;
-    text-align: center;
-  }
-  .card { max-width: 420px; }
-  .icon { font-size: 56px; margin-bottom: 8px; }
-  h1 { font-size: 22px; margin: 0 0 12px; }
-  p { color: #8b949e; line-height: 1.6; font-size: 15px; margin: 0 0 8px; }
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1a0f2e;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;text-align:center}
+  a{color:#7fd3ff}
 </style>
 </head>
 <body>
-  <div class="card">
-    <div class="icon">🛠️</div>
-    <h1>Đố Kinh Thánh đang nâng cấp</h1>
-    <p>Bản này tạm đóng để chuyển sang bản mới gộp chung "Tôi là ai?" và "Đoán ô chữ" vào một chỗ.</p>
-    <p>Quay lại sau nhé — cảm ơn bạn đã chơi!</p>
+  <div>
+    <h1 style="font-size:22px">Câu Đố Kinh Thánh đã chuyển sang Sân chơi mới</h1>
+    <p>Đang mở trang mới… Nếu trang không tự mở, bấm vào đây:</p>
+    <p><a href="https://robachop.github.io/san-choi/">robachop.github.io/san-choi</a></p>
+    <p style="opacity:.6;font-size:13px">Đức Tin Sống Động</p>
   </div>
+<script>
+(async () => {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    if (window.caches) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith('dtss-quizhub-')).map(k => caches.delete(k)));
+    }
+  } catch (e) {}
+  location.replace('https://robachop.github.io/san-choi/');
+})();
+</script>
 </body>
 </html>
