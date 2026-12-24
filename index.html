@@ -2,19 +2,35 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-<title>Đố Kinh Thánh — Tester 22/10</title>
-<meta name="theme-color" content="#7c4dff">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icons/icon-192.png">
-<link rel="apple-touch-icon" href="./icons/icon-192.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Đố Kinh Thánh">
-  <script type="module" crossorigin src="./assets/index-XP2ToNS2.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-upGrtNut.css">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đố Kinh Thánh — đã chuyển sang Sân chơi mới</title>
+<meta http-equiv="refresh" content="1;url=https://robachop.github.io/san-choi/">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#1a0f2e;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px;text-align:center}
+  a{color:#7fd3ff}
+</style>
 </head>
 <body>
-<div id="app">Đang tải…</div>
+  <div>
+    <h1 style="font-size:22px">Câu Đố Kinh Thánh đã chuyển sang Sân chơi mới</h1>
+    <p>Đang mở trang mới… Nếu trang không tự mở, bấm vào đây:</p>
+    <p><a href="https://robachop.github.io/san-choi/">robachop.github.io/san-choi</a></p>
+    <p style="opacity:.6;font-size:13px">Đức Tin Sống Động</p>
+  </div>
+<script>
+(async () => {
+  try {
+    if ('serviceWorker' in navigator) {
+      const regs = await navigator.serviceWorker.getRegistrations();
+      await Promise.all(regs.map(r => r.unregister()));
+    }
+    if (window.caches) {
+      const keys = await caches.keys();
+      await Promise.all(keys.filter(k => k.startsWith('dtss-quizhub-')).map(k => caches.delete(k)));
+    }
+  } catch (e) {}
+  location.replace('https://robachop.github.io/san-choi/');
+})();
+</script>
 </body>
 </html>
